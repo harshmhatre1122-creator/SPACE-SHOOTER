@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🚀 Space Shooter Classic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 🌌 BACKGROUND -->
+<div class="stars"></div>
+<div class="stars stars2"></div>
+<div class="stars stars3"></div>
+
+<!-- 🟦 START SCREEN -->
+<div id="startScreen" class="start-screen">
+    <h1>🚀 SPACE SHOOTER</h1>
+
+    <input type="text" id="playerName" placeholder="Enter Player Name" />
+
+    <button onclick="startGame()">START GAME</button>
+
+    <p class="hint">⬅ ➡ Move • SPACE Shoot • ENTER Restart</p>
+</div>
+
+<!-- 🎮 GAME CONTAINER -->
+<div id="gameContainer" class="game-container hidden">
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
