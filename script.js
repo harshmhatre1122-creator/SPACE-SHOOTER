@@ -100,7 +100,7 @@ function shootBullet() {
 
 // ================= SPAWN ENEMY =================
 function spawnEnemy() {
-    if (gameOver || boss) return;
+    if (gameOver || boss || !gameStarted) return;
 
     enemies.push({
         x: Math.random() * (canvas.width - enemyWidth),
@@ -330,11 +330,13 @@ function handleCollisions() {
     });
 
     if (score >= nextBossScore && !boss) spawnBoss();
+   bullets.forEach((b, bi) => {
     bossMissiles.forEach((m, mi) => {
-    if (isColliding(b, m)) {
-        bullets.splice(bi, 1);   // laser disappears
-        bossMissiles.splice(mi, 1); // missile destroyed
-    }
+        if (isColliding(b, m)) {
+            bullets.splice(bi, 1);
+            bossMissiles.splice(mi, 1);
+        }
+    });
 });
 
 }
@@ -408,7 +410,7 @@ function drawUI() {
 
 // ================= LOOP =================
 function gameLoop() {
-       // ⛔ DO NOTHING until START GAME is pressed
+
     if (!gameStarted) {
         requestAnimationFrame(gameLoop);
         return;
@@ -417,6 +419,7 @@ function gameLoop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (!gameOver) {
+
         updatePlayer();
         updateBullets();
         updateEnemies();
@@ -425,6 +428,15 @@ function gameLoop() {
         updatePowerUps();
         handleCollisions();
         updateBossMissiles();
+
+        // ✅ CHECK GAME OVER
+        if (playerLives <= 0) {
+            gameOver = true;
+
+            document
+                .getElementById("gameOverScreen")
+                .classList.remove("hidden");
+        }
     }
 
     drawPlayer();
@@ -445,32 +457,47 @@ gameLoop();
 
 // ================= RESTART =================
 function restartGame() {
+
     bullets = [];
     enemies = [];
     bossBullets = [];
     powerUps = [];
+    bossMissiles = [];
     boss = null;
 
     score = 0;
     bossLevel = 1;
-    bossLaserDamage = 1;
     nextBossScore = 200;
 
     playerLives = 3;
     shieldActive = false;
     multiLaser = false;
+
     gameOver = false;
+
+    // Reset player position
+    player.x = canvas.width / 2 - 50;
+    player.y = canvas.height - 120;
+
+    // Hide game over screen
+    document.getElementById("gameOverScreen").classList.add("hidden");
+
+    // Make sure canvas is visible
+    document.getElementById("gameContainer").classList.remove("hidden");
+
+    gameStarted = true;
 }
 
 function startGame() {
+
     const startScreen = document.getElementById("startScreen");
     const gameContainer = document.getElementById("gameContainer");
 
-    if (startScreen) startScreen.classList.add("hidden");
-    if (gameContainer) gameContainer.classList.remove("hidden");
+    startScreen.classList.add("hidden");
+    gameContainer.classList.remove("hidden");
 
-    // Reset everything cleanly
     restartGame();
 
     gameStarted = true;
 }
+
