@@ -131,3 +131,33 @@ canvas {
 .hidden{
     display:none;
 }
+
+/* MOBILE CONTROLS */
+
+.mobile-controls{
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 20;
+}
+
+.mobile-controls button{
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    backdrop-filter: blur(5px);
+}
+
+/* Hide on desktop */
+@media (min-width: 768px){
+    .mobile-controls{
+        display: none;
+    }
+}

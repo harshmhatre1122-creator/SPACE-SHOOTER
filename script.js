@@ -501,3 +501,24 @@ function startGame() {
     gameStarted = true;
 }
 
+
+// MOBILE CONTROLS
+
+const leftBtn = document.getElementById("leftBtn");
+const rightBtn = document.getElementById("rightBtn");
+const shootBtn = document.getElementById("shootBtn");
+
+if(leftBtn){
+leftBtn.addEventListener("touchstart", ()=> keys["ArrowLeft"] = true);
+leftBtn.addEventListener("touchend", ()=> keys["ArrowLeft"] = false);
+}
+
+if(rightBtn){
+rightBtn.addEventListener("touchstart", ()=> keys["ArrowRight"] = true);
+rightBtn.addEventListener("touchend", ()=> keys["ArrowRight"] = false);
+}
+
+if(shootBtn){
+shootBtn.addEventListener("touchstart", ()=> keys["Space"] = true);
+shootBtn.addEventListener("touchend", ()=> keys["Space"] = false);
+}
